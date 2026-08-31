@@ -1,0 +1,69 @@
+from collections import deque
+
+
+class Graph:
+    def __init__(self):
+        self.graph = {}
+
+    # Add an edge
+    def add_edge(self, u, v):
+        if u not in self.graph:
+            self.graph[u] = []
+
+        if v not in self.graph:
+            self.graph[v] = []
+
+        self.graph[u].append(v)
+        self.graph[v].append(u)   # Remove this line for a directed graph
+
+    # DFS traversal
+    def dfs(self, start, visited=None):
+        if visited is None:
+            visited = set()
+
+        visited.add(start)
+        print(start, end=" ")
+
+        for neighbor in self.graph[start]:
+            if neighbor not in visited:
+                self.dfs(neighbor, visited)
+
+    # BFS traversal
+    def bfs(self, start):
+        visited = set()
+        queue = deque()
+
+        visited.add(start)
+        queue.append(start)
+
+        while queue:
+            vertex = queue.popleft()
+            print(vertex, end=" ")
+
+            for neighbor in self.graph[vertex]:
+                if neighbor not in visited:
+                    visited.add(neighbor)
+                    queue.append(neighbor)
+
+
+# Create graph
+g = Graph()
+
+g.add_edge("A", "B")
+g.add_edge("A", "C")
+g.add_edge("B", "D")
+g.add_edge("B", "E")
+g.add_edge("C", "F")
+
+# Display graph
+print("Graph:")
+for vertex in g.graph:
+    print(vertex, "->", g.graph[vertex])
+
+# DFS
+print("\nDFS Traversal:")
+g.dfs("A")
+
+# BFS
+print("\n\nBFS Traversal:")
+g.bfs("A")
